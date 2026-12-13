@@ -16,7 +16,7 @@ private:
     uint8_t byte_size_;
     bool msb_on_;
 public:
-    handling_spi_member(uint8_t byte_size, uint8_t msb_on_);
+    handling_spi_member(uint8_t byte_size, uint8_t msb_on);
     std::string update(uint8_t bit_now);
 };
 

@@ -3,13 +3,17 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 uint32_t inline constexpr MAX_M10K_SAMPLES = 650'000;
 uint32_t inline constexpr MAX_DDR3_SAMPLES = 524'288'000;
 uint8_t inline constexpr CHANNEL_RANGE = 35;
 uint32_t inline constexpr MAX_FREQ = 1'000'000'000;
-uint32_t inline const MAX_STREAM_FREQ = 30'000'000;
+uint32_t inline constexpr MAX_STREAM_FREQ = 30'000'000;
+std::string_view inline constexpr TCP_IP = "192.168.10.2";
+uint16_t inline constexpr TCP_PORT = 5000;
+
 
 enum transport{
     serial,

@@ -1,33 +1,46 @@
+# Larix-LA example config
 [device]
 transport = "serial"          # "serial" | "tcp"
+
+# ONLY transport = "serial"
 port      = "/dev/ttyUSB0"
-baud      = 3_000_000
+baud      = 3_000_000            
 
 [capture]
 mode    = "m10k"              # "m10k" | "ddr3" | "stream"
-rate_hz = 200_000_000
-samples = 500_000
-starting_channel = 28
-
+rate_hz = 200_000_000         # m10k/ddr3: up to 1_000_000_000, stream: up to 30_000_000
+samples = 500_000             # m10k: up to 650_000, ddr3: up to 524_288_000, forbidden in stream
+starting_channel = 28         # 28..35 is used; 0..28 avialiable as starting channel
 
 [trigger]
 type    = "edge"              # "command" | "edge"
-channel = 35
-edge    = "rising"            # "rising" | "falling"
+channel = 32                  # ONLY type = edge
+edge    = "falling"           # "rising" | "falling"
 
 [[decoder]]
 type = "i2c"
-name = "i2"
-sda  = 0
-scl  = 1
+name = "i2c_1"            
+sda  = 28
+scl  = 29
 
 [[decoder]]
 type     = "uart"
-name     = "u1"
-rx       = 4
-tx       = 5
+name     = "uart_1"
+rx       = 30
+tx       = 31
 baudrate = 115200
 config   = "8N1"
+
+[[decoder]]
+type      = "spi"
+name      = "spi_1"
+cs        = 32
+mosi      = 33
+miso      = 34
+sck       = 35
+bits      = 8       # 1..32                 
+mode      = 0       # 0..3
+msb_first = true
 
 [output]
 file = "capture.fst"

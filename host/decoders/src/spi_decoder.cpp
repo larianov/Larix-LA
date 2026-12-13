@@ -5,6 +5,8 @@
 #include <string>
 #include <utility>
 #include <vector>
+
+handling_spi_member::handling_spi_member(uint8_t byte_size, uint8_t msb_on) : byte_size_(byte_size), msb_on_(msb_on){}
 SPI_decoder::SPI_decoder(uint8_t cs, uint8_t MOSI, uint8_t MISO, uint8_t SCK, uint8_t byte_size, uint8_t spi_mode, bool msb_on) : cs_(cs), MOSI_(MOSI), mosi_(byte_size, msb_on), MISO_(MISO), miso_(byte_size, msb_on), SCK_(SCK), spi_mode_(spi_mode){};
 
 void SPI_decoder::update(uint8_t byte, std::vector<Event>&ev){
