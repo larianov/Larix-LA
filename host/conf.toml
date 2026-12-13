@@ -1,10 +1,8 @@
 # Larix-LA example config
 [device]
 transport = "serial"          # "serial" | "tcp"
-
-# ONLY transport = "serial"
-port      = "/dev/ttyUSB0"
-baud      = 3_000_000            
+port      = "/dev/ttyUSB0"    # ONLY transport = "serial"
+baud      = 3_000_000         # ONLY transport = "serial"
 
 [capture]
 mode    = "m10k"              # "m10k" | "ddr3" | "stream"

@@ -15,7 +15,6 @@ class handling_uart_member {
     uint8_t byte_size_;
     uint8_t parity_; // 0 for none, 1 for odd, 2 for even
     uint8_t amm_stop_bits_;
-    uint64_t baudrate_;
     uint8_t ammount_of_bits{};
     uint64_t clk_out{};
     uart_states state{uart_states::IDLE};

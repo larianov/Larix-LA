@@ -1,5 +1,4 @@
 #include "toml_parser.hpp"
-#include "decoders.hpp"
 #include "i2c_decoder.hpp"
 #include "spi_decoder.hpp"
 #include "toml_config.hpp"
@@ -16,7 +15,6 @@
 #include <toml++/impl/parser.inl>
 #include <toml++/impl/table.hpp>
 #include <toml++/toml.hpp>
-#include <utility>
 #include <vector>
 
 toml::optional<std::string> parse_i2c(user_config &conf,

@@ -35,3 +35,10 @@ add_subdirectory(decoders)
 add_subdirectory(fstparser)
 add_subdirectory(toml_parser)
 add_subdirectory(src)
+add_subdirectory(Transport)
+
+# Unit tests: on by default, turn off with -DBUILD_TESTING=OFF
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
