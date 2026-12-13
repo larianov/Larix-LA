@@ -16,6 +16,7 @@ target_link_libraries(asio INTERFACE Threads::Threads)
 
 add_library(transport STATIC
     src/Serial.cpp
+    src/Tcp.cpp
 )
 target_include_directories(transport PUBLIC include)
 target_link_libraries(transport

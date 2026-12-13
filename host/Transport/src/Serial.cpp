@@ -16,8 +16,9 @@ Serial::Serial(std::string port, uint32_t baudrate) : serial(io_),port_(port), b
 }
 
 statustransport Serial::SendNbytesWithTtimeout(uint32_t N_Bytes, uint64_t Ttimeout, const std::span<uint8_t> bytes){
+    assert(bytes.size() >= N_Bytes);
     bool done{};
-    asio::async_write(serial, asio::buffer(bytes), [&](const asio::error_code &ec, std::size_t N){
+    asio::async_write(serial, asio::buffer(bytes.subspan(0, N_Bytes)), [&](const asio::error_code &ec, [[maybe_unused]] std::size_t N){ 
         done = true;
         ec_ = ec;
     });
@@ -37,8 +38,9 @@ statustransport Serial::SendNbytesWithTtimeout(uint32_t N_Bytes, uint64_t Ttimeo
 }
 
 statustransport Serial::RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Ttimeout, std::span<uint8_t> bytes){
+    assert(bytes.size() >= N_bytes);
     bool done{};
-    asio::async_read(serial, asio::buffer(bytes), [&](const asio::error_code &ec, std::size_t N){
+    asio::async_read(serial, asio::buffer(bytes.subspan(0, N_bytes)), [&](const asio::error_code &ec, [[maybe_unused]] std::size_t N){
         done = true;
         ec_ = ec;
     });
@@ -59,4 +61,7 @@ statustransport Serial::RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Tti
 
 Serial::~Serial(){
     serial.close(ec_);
+    if (ec_) {
+        std::cerr << ec_;
+    }
 }

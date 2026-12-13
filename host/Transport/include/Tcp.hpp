@@ -1,3 +1,4 @@
+#pragma once
 #include "Transport.hpp"
 #include <cstdint>
 #include <string>
@@ -7,9 +8,9 @@ class Tcp : public Transport{
 public:
     Tcp(std::string TCP_IP, uint32_t TCP_PORT);
     statustransport SendNbytesWithTtimeout(uint32_t N_Bytes, uint64_t Ttimeout,
-                           const std::span<uint8_t> bytes);
+                           const std::span<uint8_t> bytes) override;
     statustransport RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Ttimeout,
-                              std::span<uint8_t> bytes);
+                              std::span<uint8_t> bytes) override;
     ~Tcp();
 private:
     asio::io_context io_{};

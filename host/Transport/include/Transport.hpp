@@ -1,3 +1,4 @@
+#pragma once
 #include <cstdint>
 #include <span>
 enum class statustransport { SUCCSESS, TIMEOUT, INVALID_PORT };
