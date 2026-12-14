@@ -13,9 +13,6 @@ public:
                               std::span<uint8_t> bytes) override;
     void fflush()override;
     ~Tcp();
-    
-    Tcp(const Tcp&) = delete;
-    Tcp& operator=(const Tcp&) = delete;
 private:
     asio::io_context io_{};
     asio::error_code ec_;
