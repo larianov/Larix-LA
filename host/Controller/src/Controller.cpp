@@ -332,6 +332,7 @@ STATUS_CONTROLLER Controller::checking_data(std::span<uint8_t> DataBuff){
 
 
 void Controller::reset(){
+    trans_.fflush();
     streaming = false;
     state_ = CONTROLLER_STATES::START_SENDING;
 }
@@ -385,7 +386,10 @@ STATUS_CONTROLLER Controller::RunSampling(std::span<uint8_t> Data_Arr){
             {
                 attempts = 0;
                 auto time_then = std::chrono::steady_clock::now();
-                while (attempts < 10 && std::chrono::steady_clock::now() - time_then < std::chrono::seconds(static_cast<int>(conf_.capture_t.samples_/ (float) conf_.capture_t.sampling_freq_ * 4))) {
+                auto minimal_time = std::chrono::seconds{5};
+                auto approx_time = std::chrono::seconds(static_cast<int>(conf_.capture_t.samples_/ (float) conf_.capture_t.sampling_freq_ * 4));
+                auto comparing_time = approx_time < minimal_time ? minimal_time : approx_time;
+                while (attempts < 10 && std::chrono::steady_clock::now() - time_then < comparing_time) {
                     auto status = waiting_result();
                     if (status == STATUS_CONTROLLER::INFINITY_WAITING) {
                         attempts++;

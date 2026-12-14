@@ -67,6 +67,6 @@ Serial::~Serial(){
 }
 
 void Serial::fflush(){
-    tcflush(serial.native_handle(), TCIOFLUSH); 
     tcdrain(serial.native_handle()); 
+    tcflush(serial.native_handle(), TCIFLUSH); 
 }
