@@ -149,3 +149,19 @@ TEST_F(TcpTransport, UsableThroughBaseClass) {
               statustransport::SUCCSESS);
     EXPECT_EQ(server_read(1), data);
 }
+
+// Tcp::fflush() is a no-op for now: it only must not break the connection.
+TEST_F(TcpTransport, WorksAfterFlush) {
+    auto client = connect();
+    client->fflush();
+
+    std::vector<uint8_t> out{0x27};
+    EXPECT_EQ(client->SendNbytesWithTtimeout(1, 1000, out), statustransport::SUCCSESS);
+    EXPECT_EQ(server_read(1), out);
+
+    std::array<uint8_t, 1> in{0x72};
+    asio::write(server, asio::buffer(in));
+    std::array<uint8_t, 1> got{};
+    EXPECT_EQ(client->RecieveNbytesWithTtimeout(1, 1000, got), statustransport::SUCCSESS);
+    EXPECT_EQ(got, in);
+}

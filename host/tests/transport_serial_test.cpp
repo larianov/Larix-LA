@@ -9,6 +9,7 @@
 #include <gtest/gtest.h>
 #include <memory>
 #include <poll.h>
+#include <thread>
 #include <unistd.h>
 #include <vector>
 
@@ -122,4 +123,39 @@ TEST_F(SerialTransport, WorksAgainAfterTimeout) {
     EXPECT_EQ(s->RecieveNbytesWithTtimeout(2, 1000, buf),
               statustransport::SUCCSESS);
     EXPECT_EQ(buf, (std::array<uint8_t, 2>{0x10, 0x20}));
+}
+
+TEST_F(SerialTransport, FlushDropsUnreadInput) {
+    auto s = open();
+    master_write({0xAA, 0xBB, 0xCC});
+    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // let it reach the slave
+
+    s->fflush();
+
+    std::array<uint8_t, 1> buf{};
+    EXPECT_EQ(s->RecieveNbytesWithTtimeout(1, 100, buf), statustransport::TIMEOUT)
+        << "stale bytes must not survive fflush()";
+}
+
+TEST_F(SerialTransport, FlushKeepsAlreadySentOutput) {
+    auto s = open();
+    std::vector<uint8_t> data{0x77, 0x27};
+    ASSERT_EQ(s->SendNbytesWithTtimeout(data.size(), 1000, data),
+              statustransport::SUCCSESS);
+
+    s->fflush(); // drains output, flushes only input
+
+    EXPECT_EQ(master_read(data.size()), data);
+}
+
+TEST_F(SerialTransport, WorksAfterFlush) {
+    auto s = open();
+    master_write({0x01});
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    s->fflush();
+
+    master_write({0x72});
+    std::array<uint8_t, 1> buf{};
+    EXPECT_EQ(s->RecieveNbytesWithTtimeout(1, 1000, buf), statustransport::SUCCSESS);
+    EXPECT_EQ(buf[0], 0x72);
 }
