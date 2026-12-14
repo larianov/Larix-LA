@@ -36,6 +36,7 @@ add_subdirectory(fstparser)
 add_subdirectory(toml_parser)
 add_subdirectory(src)
 add_subdirectory(Transport)
+add_subdirectory(Controller)
 
 # Unit tests: on by default, turn off with -DBUILD_TESTING=OFF
 include(CTest)
