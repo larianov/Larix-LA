@@ -9,8 +9,11 @@ Sends 2 bytes: 0x41(starting channel) and 1 byte as starting channel -> expects 
 Sends 0x5c(end config) -> expects 0x01
 Sends 0xFF -> expects 0x01
 Fpga sends: 0x57(waits for edge)/0x75(running, once after start of sampling)
-After finishing of sampling fpga sends 5 bytes: 0x67, and 4 length bytes, DATA, crc check, if host is accepted, host sends 0x10, if not 0x02 and fpga jumps to state waiting for magic num
-
+Sends 0x84 -> 0x01 data is ready, 0x02 data isn't ready
+Sends 0x48 to take out data
+After finishing of sampling fpga sends 5 bytes: 0x67, and 4 length bytes, DATA, crc check, if host is accepted, host sends 0x10
 0x77 to stop fpga and start over from magic number
+
+
 
 if sampling is endless, host have 2 more commands, 0x55 as stop sampling 0xFF start again, 

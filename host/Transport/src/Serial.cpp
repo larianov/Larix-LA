@@ -65,3 +65,8 @@ Serial::~Serial(){
         std::cerr << ec_;
     }
 }
+
+void Serial::fflush(){
+    tcflush(serial.native_handle(), TCIOFLUSH); 
+    tcdrain(serial.native_handle()); 
+}

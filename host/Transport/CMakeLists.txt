@@ -1,5 +1,4 @@
 include(FetchContent)
-# Standalone Asio (no Boost): header-only, the repo has no CMake of its own.
 FetchContent_Declare(asio
     GIT_REPOSITORY https://github.com/chriskohlhoff/asio
     GIT_TAG asio-1-39-0
