@@ -11,6 +11,7 @@ public:
                            const std::span<uint8_t> bytes) override;
     statustransport RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Ttimeout,
                               std::span<uint8_t> bytes) override;
+    void fflush()override;
     ~Tcp();
 private:
     asio::io_context io_{};
@@ -19,4 +20,5 @@ private:
     asio::ip::tcp::endpoint ep_;
     uint32_t TCP_PORT_;
     std::string TCP_IP_;
+    
 };

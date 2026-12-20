@@ -13,6 +13,8 @@ public:
     ~Serial();
     Serial(const Serial&) = delete;
     Serial& operator=(const Serial&) = delete;
+    void fflush()override;
+
 private:
     asio::io_context io_{};
     asio::error_code ec_;

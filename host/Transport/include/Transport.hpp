@@ -10,5 +10,6 @@ class Transport {
     virtual statustransport
     RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Ttimeout,
                               std::span<uint8_t> bytes) = 0;
+    virtual void fflush() = 0;
     virtual ~Transport() = default;
 };

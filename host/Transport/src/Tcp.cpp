@@ -1,6 +1,7 @@
 #include "Tcp.hpp"
 #include <cassert>
 #include <chrono>
+#include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <stdexcept>
@@ -79,4 +80,8 @@ statustransport Tcp::RecieveNbytesWithTtimeout(uint64_t N_bytes, uint64_t Ttimeo
     else {
         return statustransport::INVALID_PORT;
     }
+}
+
+void Tcp::fflush(){
+    __asm volatile("nop");
 }

@@ -15,12 +15,15 @@ add_executable(host_tests
     fst_parser_test.cpp
     transport_tcp_test.cpp
     transport_serial_test.cpp
+    controller_test.cpp
 )
 target_link_libraries(host_tests PRIVATE
     decoders
     toml_parser
     fstparser
     transport
+    controller
+    ZLIB::ZLIB
     project_warnings
     GTest::gtest_main
 )
